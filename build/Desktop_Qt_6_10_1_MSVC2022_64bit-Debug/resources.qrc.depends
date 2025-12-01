@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/">
+        <file>assets/icons/heart.svg</file>
+        <file>assets/icons/heart-fill.svg</file>
+        <file>assets/icons/arrow-repeat.svg</file>
+        <file>assets/icons/skip-backward-fill.svg</file>
+        <file>assets/icons/skip-backward.svg</file>
+        <file>assets/icons/skip-forward.svg</file>
+        <file>assets/icons/skip-forward-fill.svg</file>
+        <file>assets/icons/pause.svg</file>
+        <file>assets/icons/play-fill.svg</file>
+        <file>assets/icons/spotify.svg</file>
+        <file>assets/images/album.jpeg</file>
+    </qresource>
+</RCC>
