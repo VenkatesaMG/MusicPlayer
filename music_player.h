@@ -23,6 +23,7 @@ public:
 private:
     QVBoxLayout *outerLayout;
     QHBoxLayout *coverLayout;
+    QHBoxLayout *topLayout;
 
     QVBoxLayout *volumeLayout;
     QSlider *volumeSlider;
@@ -40,6 +41,7 @@ private:
     QPushButton *prevBtn;
     QPushButton *playBtn;
     QPushButton *nextBtn;
+    QPushButton *menuBtn;
     QPushButton *favBtn;
 
     QMediaPlayer *player;

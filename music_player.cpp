@@ -17,13 +17,19 @@
 Music_Player::Music_Player(QWidget *parent)
     : QWidget{parent}
 {
-    setFixedSize(500, 500);
+    setFixedSize(550, 550);
 
     // Outer vertical layout
     outerLayout = new QVBoxLayout(this);
     outerLayout->setContentsMargins(10, 10, 10, 10);
     outerLayout->setSpacing(15);
 
+    topLayout = new QHBoxLayout();
+    menuBtn = new QPushButton();
+    menuBtn->setIconSize(QSize(16, 16));
+    topLayout->addWidget(menuBtn);
+    topLayout->setAlignment(Qt::AlignLeft);
+    outerLayout->addLayout(topLayout);
     coverLayout = new QHBoxLayout();
 
     // Album Cover
@@ -141,6 +147,7 @@ Music_Player::Music_Player(QWidget *parent)
     auto configure = [&](QPushButton *b, const QString &icon) {
         b->setIcon(QIcon(icon));
         b->setFlat(true);
+        b->setCursor(Qt::PointingHandCursor);
     };
 
     configure(repeatBtn, ":/assets/icons/repeat-solid-full.svg");
@@ -148,6 +155,7 @@ Music_Player::Music_Player(QWidget *parent)
     configure(playBtn,   ":/assets/icons/play-solid-full.svg");
     configure(nextBtn,   ":/assets/icons/angle-right-solid-full.svg");
     configure(favBtn,    ":/assets/icons/heart-regular-full.svg");
+    configure(menuBtn,   ":/assets/icons/list-solid-full.svg");
 
     controls->addWidget(repeatBtn);
     controls->addWidget(prevBtn);
