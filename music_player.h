@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QMediaPlayer>
 #include <QAudioOutput>
+#include "imagewidget.h"
 
 class QLabel;
 class QPushButton;
@@ -20,20 +21,17 @@ public:
     ~Music_Player() override = default;
 
 private:
-    QWidget *leftPanel;
-    QLabel  *albumArt;
+    QVBoxLayout *outerLayout;
+    QHBoxLayout *coverLayout;
 
-    QWidget *rightPanel;
-    QVBoxLayout *rightLayout;
-    QVBoxLayout *leftLayout;
+    QVBoxLayout *volumeLayout;
+    QSlider *volumeSlider;
+    ImageWidget *img;
 
-    QHBoxLayout *titleLayout;
+    QVBoxLayout *infoLayout;
+
     QLabel *titleLabel;
-    QLabel *spotifyIcon;
-
     QLabel *artistLabel;
-
-    QHBoxLayout *sliderLayout;
     QSlider *slider;
     QLabel  *timeLabel;
 
@@ -43,8 +41,6 @@ private:
     QPushButton *playBtn;
     QPushButton *nextBtn;
     QPushButton *favBtn;
-
-    QHBoxLayout *outerLayout;
 
     QMediaPlayer *player;
     QAudioOutput *audio;

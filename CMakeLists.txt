@@ -10,6 +10,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets Svg Multimedia)
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
 set(PROJECT_SOURCES
     main.cpp
@@ -26,6 +27,7 @@ qt_add_resources(APP_RESOURCES resources.qrc)
 qt_add_executable(MusicPlayer
     ${PROJECT_SOURCES}
     ${APP_RESOURCES}
+    imagewidget.h imagewidget.cpp
 )
 
 target_link_libraries(MusicPlayer PRIVATE
@@ -33,6 +35,7 @@ target_link_libraries(MusicPlayer PRIVATE
     Qt6::Svg
     Qt6::Multimedia
 )
+target_link_libraries(MusicPlayer PRIVATE Qt6::Widgets)
 
 set_target_properties(MusicPlayer PROPERTIES
     MACOSX_BUNDLE TRUE
